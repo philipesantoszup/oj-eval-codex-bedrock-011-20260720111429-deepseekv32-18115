@@ -45,7 +45,7 @@ private:
         try {
             comp_result = comp(h1->value, h2->value);
         } catch (...) {
-            throw runtime_error("Exception in comparison");
+            throw runtime_error();
         }
         
         // Ensure h1 has larger root (max-heap)
@@ -162,7 +162,7 @@ public:
         try {
             new_node = new Node(e);
         } catch (...) {
-            throw runtime_error("Exception in push operation");
+            throw runtime_error();
         }
         
         Node* old_root = root;
@@ -173,7 +173,7 @@ public:
             // Restore original state
             root = old_root;
             delete new_node;
-            throw runtime_error("Exception in push operation");
+            throw runtime_error();
         }
     }
     
@@ -195,7 +195,7 @@ public:
         } catch (...) {
             // Restore original state
             root = old_root;
-            throw runtime_error("Exception in pop operation");
+            throw runtime_error();
         }
         
         delete old_root;
@@ -243,7 +243,7 @@ public:
             other.root = other_root;
             queue_size = old_size;
             other.queue_size = other_size;
-            throw runtime_error("Exception in merge operation");
+            throw runtime_error();
         }
     }
 };
